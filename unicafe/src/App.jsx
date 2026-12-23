@@ -1,5 +1,7 @@
 import Buttons from './components/Buttons'
 import Statistics from './components/Statistics'
+// import { useVoteStore } from "./store"
+
 
 const App = () => {
   return (

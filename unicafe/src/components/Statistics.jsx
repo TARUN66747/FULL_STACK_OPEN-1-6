@@ -1,10 +1,22 @@
+import  useVotestore  from "../store"
+
+import { useShallow } from 'zustand/react/shallow'
+
 const Statistics = () => {
-  const good = 0
-  const neutral = 0
-  const bad = 0
-  const all = 0
-  const average = 0
-  const positive = 0
+  const { good, bad, neutral } = useVotestore(
+    useShallow(state => (
+      {
+      good: state.good,
+      bad: state.bad,
+      neutral: state.neutral,
+    }
+  )
+))
+
+  
+  const average = (good+bad+neutral) === 0 ? 0 : (good * 1 + bad * -1) /  (good+bad+neutral)
+  const positive = (good+bad+neutral) === 0 ? 0 : (good / (good+bad+neutral)) * 100
+
   
   return (
     <div>
@@ -14,9 +26,9 @@ const Statistics = () => {
           <tr><td>good</td><td>{good}</td></tr>
           <tr><td>neutral</td><td>{neutral}</td></tr>
           <tr><td>bad</td><td>{bad}</td></tr>
-          <tr><td>all</td><td>{all}</td></tr>
+          <tr><td>all</td><td>{good+bad+neutral}</td></tr>
           <tr><td>average</td><td>{average}</td></tr>
-          <tr><td>positive</td><td>{positive}</td></tr>
+          <tr><td>positive</td><td>{positive} %</td></tr>
         </tbody>
       </table>
     </div>
