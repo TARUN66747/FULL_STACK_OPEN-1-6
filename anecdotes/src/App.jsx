@@ -1,11 +1,12 @@
-import { useAnecdotes } from "./store"
+import { useAnecdotes , useAnecdoteActions } from "./store"
 
 const App = () => {
   const anecdotes = useAnecdotes()
+  const {addVote} = useAnecdoteActions()
 
-  const vote = (id) => {
-    console.log("vote", id)
-  }
+  // const vote = (id) => {
+  //   console.log("vote", id)
+  // }
 
   return (
     <div>
@@ -15,7 +16,7 @@ const App = () => {
           <div>{anecdote.content}</div>
           <div>
             has {anecdote.votes}
-            <button onClick={() => vote(anecdote.id)}>vote</button>
+            <button onClick={() => addVote(anecdote.id)}>vote</button>
           </div>
         </div>
       ))}
