@@ -2,11 +2,14 @@ import { useAnecdotes , useAnecdoteActions } from "./store"
 
 const App = () => {
   const anecdotes = useAnecdotes()
-  const {addVote} = useAnecdoteActions()
+  const {addVote, addAnecdote} = useAnecdoteActions()
 
-  // const vote = (id) => {
-  //   console.log("vote", id)
-  // }
+  const addNote = (e) => {    
+    e.preventDefault()    
+    const content = e.target.anecdote.value    
+    addAnecdote(content)    
+    e.target.reset()  
+  } 
 
   return (
     <div>
@@ -21,11 +24,11 @@ const App = () => {
         </div>
       ))}
       <h2>create new</h2>
-      <form>
+      <form onSubmit={addNote}>
         <div>
-          <input data-testid="new" />
+          <input data-testid="new" name='anecdote' />
         </div>
-        <button>create</button>
+        <button type="submit" >create</button>
       </form>
     </div>
   )
