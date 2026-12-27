@@ -3,12 +3,12 @@ import { useAnecdotes , useAnecdoteActions ,useFilter} from "../store"
 export const AnecdoteList = () =>{
 
   const anecdotes = useAnecdotes()
-  const {addVote,changeDisplaysetter,changeNotimessage} = useAnecdoteActions()
+  const {addVote,changeDisplaysetter,changeNotimessage,removeAnecdote} = useAnecdoteActions()
   const filter = useFilter()
 
   const voteAdder = async (anecdote) =>{
                await addVote(anecdote.id)
-               changeNotimessage(`you voted '${anecdote.content} '`)
+               changeNotimessage(`you voted '${anecdote.content}'`)
                changeDisplaysetter(true)
                   setTimeout(() => {
                     changeDisplaysetter(false)
@@ -24,6 +24,7 @@ export const AnecdoteList = () =>{
           <div>
             has {anecdote.votes}
             <button onClick={() => voteAdder(anecdote)}>vote</button>
+            {(anecdote.votes ===0) && (<button onClick = {() => removeAnecdote(anecdote)}>delete</button>)}
           </div>
         </div>
       ))
@@ -38,6 +39,7 @@ export const AnecdoteList = () =>{
           <div>
             has {anecdote.votes}
             <button onClick={() => voteAdder(anecdote)}>vote</button>
+            {(anecdote.votes===0) && (<button onClick = {() => removeAnecdote(anecdote)}>delete</button>)}
           </div>
         </div>
       ))
