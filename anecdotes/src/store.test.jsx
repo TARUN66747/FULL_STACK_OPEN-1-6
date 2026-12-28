@@ -4,7 +4,7 @@ import { renderHook, act,render,screen ,cleanup} from '@testing-library/react'
 // import {useCounterStore} from './store'
 import * as anecdoteService from './services/anectodes'
 import { useAnecdoteStore ,useAnecdoteActions,useAnecdotes} from './store'
-import { AnecdoteList } from './components/AnecDoteList'
+import { AnecdoteList } from './components/AnecdoteList'
 
 vi.mock('./services/anectodes', () => ({
    
