@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { createNew , update,remove} from './services/anectodes'
 
 
-const useAnecdoteStore = create((set,get) => ({
+export const useAnecdoteStore = create((set,get) => ({
   anecdotes: [],
   // anecdotes: anecdotesAtStart.map(asObject),
   notificationVar:{
