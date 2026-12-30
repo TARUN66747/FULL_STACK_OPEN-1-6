@@ -1,7 +1,10 @@
 import {useQuery , useMutation , useQueryClient} from '@tanstack/react-query'
 import { getAnecdotes,updateAnecdote,createAnecdote } from '../requests'
-
+// import { useContext } from 'react'
+import {useNotify} from '../NotificationContext'
 export const useAnecdotes = () =>{
+    const {  changeNotification } = useNotify()
+ 
     const queryClient = useQueryClient()
 
     const result = useQuery({
@@ -15,7 +18,10 @@ export const useAnecdotes = () =>{
       onSuccess: (newAnecdote)=>{
         const Anecdote = queryClient.getQueryData(['anecdotes'])
         queryClient.setQueryData(['anecdotes'], Anecdote.concat(newAnecdote))
-      }
+      },
+      onError: (error) => {
+        changeNotification(error.message)
+  }
     })
 
     const updateAnecdoteMutation = useMutation({

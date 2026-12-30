@@ -11,24 +11,24 @@ export const getAnecdotes = async ()=>{
 }
 
 
-export const createAnecdote = async (newAnecdotePack)=>{
-     if(newAnecdotePack.content.length < 5){
-        throw new Error ('too short anecdote, must have length 5 or more')
-    }
-    const options = {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(newAnecdotePack)
-    }
-   
+export const createAnecdote = async (newAnecdotePack) => {
+    if (newAnecdotePack.content.length < 5) {
+  throw new Error('too short anecdote, must have length 5 or more')
+}
+  const options = {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(newAnecdotePack)
+  }
 
-    const response = await fetch(baseUrl,options)
+  const response = await fetch(baseUrl, options)
 
-    if(!response.ok){
-        throw new Error('Failed to create note')
-    }
+  if (!response.ok) {
+    const errorData = await response.json()
+    throw new Error(errorData.error || 'Failed to create anecdote')
+  }
 
-    return await response.json()
+  return await response.json()
 }
 
 export const updateAnecdote = async (updatedAnecdote)=>{

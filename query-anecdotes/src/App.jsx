@@ -1,12 +1,16 @@
 import AnecdoteForm from './components/AnecdoteForm'
 import Notification from './components/Notification'
 import { useAnecdotes } from './hooks/useAnecdotes'
+import {useNotify} from './NotificationContext'
+// import { useContext } from 'react'
+// import { NotificationContextProvider } from './NotificationContext'
 
 const App = () => {
   const { isPending, isError, anecdotes, updateAnecdoteVote } = useAnecdotes()
-
+  const {isVoted} = useNotify()
   const handleVote = (anecdote) => {
     updateAnecdoteVote(anecdote)
+    isVoted(anecdote)
     console.log('voteadded')
   }
 
@@ -19,6 +23,7 @@ const App = () => {
   }
 
   return (
+   
     <div>
       <h3>Anecdote app</h3>
 
@@ -35,6 +40,7 @@ const App = () => {
         </div>
       ))}
     </div>
+   
   )
 }
 

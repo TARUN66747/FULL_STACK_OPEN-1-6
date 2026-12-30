@@ -1,34 +1,29 @@
 {
   "anecdotes": [
     {
-      "content": "If it hurts, do it more often",
-      "id": "47145",
+      "id": "d9ab5067-106c-43e0-8811-74dcbfb730b0",
+      "content": "Make it work, then make it fast",
       "votes": 0
     },
     {
-      "content": "Adding manpower to a late software project makes it later!",
-      "id": "21149",
-      "votes": 0
-    },
-    {
-      "content": "The first 90 percent of the code accounts for the first 90 percent of the development time...The remaining 10 percent of the code accounts for the other 90 percent of the development time.",
-      "id": "69581",
-      "votes": 0
-    },
-    {
-      "content": "Any fool can write code that a computer can understand. Good programmers write code that humans can understand.",
-      "id": "36975",
-      "votes": 0
-    },
-    {
-      "content": "Premature optimization is the root of all evil.",
-      "id": "25170",
+      "id": "d59b67ee-8f3a-4a7f-bed5-170eb4b66336",
+      "content": "There are two hard things in computer science",
       "votes": 3
     },
     {
-      "content": "Debugging is twice as hard as writing the code in the first place. Therefore, if you write the code as cleverly as possible, you are, by definition, not smart enough to debug it.",
-      "id": "98312",
-      "votes": 4
+      "id": "ebb71ff3-3dd2-4c5f-8c2f-0a30f0b84b45",
+      "content": "Untested code is broken code",
+      "votes": 3
+    },
+    {
+      "id": "910fc130-0498-42a1-ab36-7ae0b756676c",
+      "content": "Simplicity is the ultimate sophistication",
+      "votes": 5
+    },
+    {
+      "id": "58c6bbf5-d348-4bfe-a73f-a6d5e16cfc14",
+      "content": "Real artists ship code",
+      "votes": 7
     }
   ]
 }
