@@ -1,0 +1,50 @@
+
+
+const baseUrl = 'http://localhost:3001/anecdotes'
+
+export const getAnecdotes = async ()=>{
+    const response = await fetch(baseUrl)
+    if(!response.ok){
+        throw new Error('Failed to fetch notes')
+    }
+    return await response.json()
+}
+
+
+export const createAnecdote = async (newAnecdotePack)=>{
+     if(newAnecdotePack.content.length < 5){
+        throw new Error ('too short anecdote, must have length 5 or more')
+    }
+    const options = {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newAnecdotePack)
+    }
+   
+
+    const response = await fetch(baseUrl,options)
+
+    if(!response.ok){
+        throw new Error('Failed to create note')
+    }
+
+    return await response.json()
+}
+
+export const updateAnecdote = async (updatedAnecdote)=>{
+    const options = {
+        method:'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(updatedAnecdote)
+    }
+
+    
+    const response = await fetch(`${baseUrl}/${updatedAnecdote.id}`,options)
+    
+    if(!response.ok){
+        throw new Error('Failed to update anecdote')
+    }
+
+    return await response.json()
+
+}
